@@ -55,7 +55,7 @@ jobs:
           curl -sf http://localhost:3001/ | grep -q "Nothing found yet"
       - name: Alert rules loaded and worker metrics scraped
         run: |
-          for i in $(seq 1 20); do
+          for _ in $(seq 1 20); do
             curl -s 'http://localhost:9090/api/v1/query?query=invoices_read_total' | grep -q '"result":\[{' && break
             sleep 3
           done

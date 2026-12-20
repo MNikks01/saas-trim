@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const Env = z.object({
   API_URL: z.string().url().default("http://localhost:3000"),
-  /** The team's API key. Read only on the server: pages and server actions call the API, the browser never does. */
+  /** The company's API key. Read only on the server: pages and server actions call the API, the browser never does. */
   WEB_API_KEY: z.string().min(1).optional(),
 });
 const env = () => Env.parse({ API_URL: process.env.API_URL || undefined, WEB_API_KEY: process.env.WEB_API_KEY || undefined });
